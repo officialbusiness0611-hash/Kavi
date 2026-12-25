@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kavi, a friend to talk to</title><link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#f2efe9;--ink:#17202a;--a:#4b3fa8;--face:#cfe9ea}
+[data-look=drop]{--bg:#eaf5fd;--a:#1f7fc4;--face:#4aa8e0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif;text-align:center}
+main{max-width:25rem;margin:auto;padding:1.5rem 1rem}h1{margin:.2rem}
+input,button,select{font:inherit;border-radius:2rem;padding:.7rem 1.1rem;border:2px solid var(--a);box-sizing:border-box;margin:.25rem}
+input[type=email],input[type=password]{width:100%}button{background:var(--a);color:#fff;cursor:pointer}button.q,select{background:#fff;color:var(--ink)}
+#face{width:13rem;height:13rem;margin:1.5rem auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--face) 65%);position:relative}
+[data-look=drop] #face{border-radius:0 50% 50% 50%;transform:rotate(45deg)}
+#face i{position:absolute;top:42%;width:1rem;height:1.2rem;border-radius:50%;background:#17202a;left:32%}#face i+i{left:61%}
+#face b{position:absolute;top:56%;left:43%;width:14%;height:7%;border-bottom:4px solid #17202a;border-radius:50%}
+[data-look=drop] #face i,[data-look=drop] #face b{rotate:-45deg}
+#wave{height:2.5rem;display:flex;gap:6px;justify-content:center;align-items:center}#wave s{width:4px;height:6px;border-radius:2px;background:var(--a)}
+.speaking #wave s{animation:w .6s infinite alternate}#wave s:nth-child(even){animation-delay:.3s}@keyframes w{to{height:2.2rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}[hidden]{display:none!important}
+body{padding-bottom:5.5rem}h1{font-size:1.4rem}#clock{font-size:1.8rem;margin:.3rem}#state{color:#777;margin:0}
+.controls{display:flex;justify-content:center;gap:1.2rem;margin:1rem}.controls button{width:5rem;height:5rem;border-radius:50%;padding:.3rem;border:0;box-shadow:0 4px 14px #0002;font-size:.9rem}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:#fff;padding:.4rem .4rem calc(.4rem + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:6.5rem;border:0;background:none;color:#555;font-size:.9rem;padding:.6rem 0}nav button[aria-current]{background:var(--a);color:#fff}
+.card{background:#fff;border-radius:1.2rem;padding:1rem;margin:.8rem 0;text-align:left}.card h3{margin:0}.card button,.card a.b{display:inline-block;background:var(--a);color:#fff;border-radius:2rem;padding:.5rem 1.1rem;text-decoration:none}
+body:not(.in) .member{display:none}body.in .guest{display:none}
+</style>
+<main><h1>Kavi</h1><p>Your AI friend, ready to talk.</p>
+<section data-tab="talk"><div id="face"><i></i><i></i><b></b></div><form id="auth"><input id="email" type="email" placeholder="Email" required aria-label="Email">
+<input id="password" type="password" placeholder="Password (8+ characters)" minlength="8" required aria-label="Password">
+<label><input id="adult" type="checkbox"> I am 18 or older</label><br>
+<button value="signup">Create account</button><button class="q" value="login">Log in</button></form>
+<div id="home" hidden><div id="wave"><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div><h2 id="clock">00:00</h2><p id="state"></p><p id="said" aria-live="polite"></p>
+<div class="controls"><button class="q" id="mute" hidden>Mute</button><button id="talk">Start talking</button></div><p id="left"></p></div></section>
+<section data-tab="plans" hidden><h2>Plans</h2><p class="guest">Log in to choose a plan.</p><div id="plans" class="member"></div></section>
+<section data-tab="get" hidden><h2>Download Kavi</h2>
+<div class="card"><h3>Android</h3><p>Install from Chrome, or get the APK file when offered.</p><a class="b" id="apk" href="kavi.apk" download hidden>Download APK</a> <button data-install="android">Install on Android</button></div>
+<div class="card"><h3>iOS</h3><p>In Safari, tap Share, then Add to Home Screen.</p><button data-install="ios">Install on iOS</button></div>
+<div class="card"><h3>macOS</h3><p>In Safari choose File, then Add to Dock. In Chrome, use the install button.</p><a class="b desk" href="/download/mac" hidden>Download for macOS</a> <button data-install="mac">Install on macOS</button></div>
+<div class="card"><h3>Windows</h3><p>Open in Edge or Chrome and install. Kavi gets its own window.</p><a class="b desk" href="/download/win" hidden>Download for Windows</a> <button data-install="win">Install on Windows</button></div>
+<p id="hint" role="status"></p></section>
+<section data-tab="settings" hidden><h2>Settings</h2><p><label>Look <select id="look"><option value="orb">Soft orb</option><option value="drop">Blue drop</option></select></label></p>
+<div class="member"><h3>Call history</h3><ul id="history" style="list-style:none;padding:0"></ul><button class="q" id="out">Log out</button></div>
+<p><a href="privacy.html" style="color:inherit">Privacy and terms</a></p></section>
+<p id="msg" role="alert"></p></main>
+<nav><button data-go="talk" aria-current="page">Talk</button><button data-go="plans">Plans</button><button data-go="get">Download</button><button data-go="settings">Settings</button></nav>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script type="module" src="app.js"></script></html>

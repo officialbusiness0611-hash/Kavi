@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: kavi
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: node server.js
+    disk: { name: data, mountPath: /var/data, sizeGB: 1 }
+    envVars:
+      - { key: DATA_DIR, value: /var/data }
+      - { key: NODE_ENV, value: production }
+      - { key: SECRET, generateValue: true }
+      - { key: DOWNLOAD_BASE, sync: false }
+      - { key: AGENT_ID, value: "297428" }
+      - { key: OMNIDIM_API_KEY, sync: false }
+      - { key: RAZORPAY_KEY_ID, sync: false }
+      - { key: RAZORPAY_KEY_SECRET, sync: false }

@@ -1,0 +1,5 @@
+{"name":"kavi","version":"1.0.0","description":"Kavi desktop app","author":"Kavi","main":"main.js",
+"devDependencies":{"electron":"^33.0.0","electron-builder":"^25.0.0"},
+"build":{"appId":"in.kavi.app","productName":"Kavi","files":["main.js","config.json"],
+"win":{"target":"nsis","icon":"../public/icon-512.png","artifactName":"Kavi-Setup.exe"},
+"mac":{"target":{"target":"dmg","arch":"universal"},"icon":"../public/icon-512.png","artifactName":"Kavi.dmg","extendInfo":{"NSMicrophoneUsageDescription":"Kavi needs your microphone so you can talk."}}}}
