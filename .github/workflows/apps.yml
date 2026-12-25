@@ -1,0 +1,21 @@
+name: Build desktop apps
+on: workflow_dispatch
+permissions: { contents: write }
+jobs:
+  build:
+    strategy: { matrix: { os: [windows-latest, macos-latest] } }
+    runs-on: ${{ matrix.os }}
+    defaults: { run: { shell: bash, working-directory: desktop } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node -e "require('fs').writeFileSync('config.json', JSON.stringify({url:new URL(process.env.APP_URL).href}))"
+        env: { APP_URL: "${{ vars.APP_URL }}" }
+      - run: npm install && npx electron-builder --publish never
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apps-v1
+          files: |
+            desktop/dist/Kavi-Setup.exe
+            desktop/dist/Kavi.dmg
